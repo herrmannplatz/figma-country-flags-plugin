@@ -1,8 +1,11 @@
 import React from "react";
+import type { Ratio } from "../lib/flag-icons";
 import "./Settings.css";
 
-function Settings({ ratio, onChangeRatio }) {
-  const segmentControlClass = (active) =>
+type Props = { ratio: Ratio; onChangeRatio: (ratio: Ratio) => void };
+
+function Settings({ ratio, onChangeRatio }: Props) {
+  const segmentControlClass = (active: boolean) =>
     "segmented_control--_segment segmented_control--segment" +
     (active ? "Selected" : "Unselected");
 

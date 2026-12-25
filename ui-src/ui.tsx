@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import ReactDOM from "react-dom";
 
 declare global {
@@ -16,14 +16,14 @@ import "./lib/figma-plugin-ds/index.css";
 import SearchInput from "./components/SearchInput";
 import Settings from "./components/Settings";
 
-import { countries } from "./lib/flag-icons";
-import { includes, decodeDataURI } from "./lib/utils";
+import { countries, type Country, type Ratio } from "./lib/flag-icons";
+import { includes, toDataURI } from "./lib/utils";
 
 import "./ui.css";
 
 const App = () => {
   const [query, setQuery] = useState("");
-  const [ratio, setRatio] = useState("4x3");
+  const [ratio, setRatio] = useState<Ratio>("4x3");
 
   useEffect(() => {
     // need to be called when content is rendered
@@ -31,13 +31,19 @@ const App = () => {
     window.iconInput.init();
   }, []);
 
+  const images = useMemo(
+    () =>
+      new Map(countries.map((c) => [c.code, toDataURI(c[`flag_${ratio}`])])),
+    [ratio],
+  );
+
   const flags = countries.filter(({ name, code }) => {
     const matchesQuery = includes(name, query) || query === code;
     return matchesQuery;
   });
 
-  const onCreate = (flag) => {
-    const svg = decodeDataURI(flag["flag_" + ratio]);
+  const onCreate = (flag: Country) => {
+    const svg = flag[`flag_${ratio}`];
     parent.postMessage(
       {
         pluginMessage: {
@@ -66,7 +72,7 @@ const App = () => {
               className="flag"
               key={flag.code}
             >
-              <img src={flag["flag_" + ratio]} />
+              <img src={images.get(flag.code)} />
               <div className="flag-name">{flag.name}</div>
             </div>
           ))}

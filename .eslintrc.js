@@ -7,7 +7,7 @@ module.exports = {
   ],
   parser: "@typescript-eslint/parser",
   parserOptions: {
-    project: "./tsconfig.json",
+    project: ["./plugin-src/tsconfig.json", "./ui-src/tsconfig.json"],
   },
   root: true,
 };

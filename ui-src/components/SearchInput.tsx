@@ -1,7 +1,9 @@
 import * as React from "react";
 import "./SearchInput.css";
 
-function SearchInput({ onChange }) {
+type Props = { onChange: (query: string) => void };
+
+function SearchInput({ onChange }: Props) {
   return (
     <div className="input__section">
       <div className="input-icon">
