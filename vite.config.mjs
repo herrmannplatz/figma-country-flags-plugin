@@ -25,7 +25,7 @@ export default defineConfig({
   plugins: [flagLoader, viteSingleFile()],
   build: {
     outDir: "../dist",
-    emptyOutDir: false, // dist/code.js is built separately
+    emptyOutDir: false, // tsc writes dist/code.js
     chunkSizeWarningLimit: 10000, // all flags are bundled
     rollupOptions: { input: "ui-src/ui.html" },
   },
